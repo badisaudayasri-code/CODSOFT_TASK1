@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Add Student</h1>
+</header>
+
+<main class="form-container">
+
+    <form method="POST">
+
+        <label>Student Name</label>
+        <input type="text" name="name" required>
+
+        <label>Roll Number</label>
+        <input type="number" name="roll" required>
+
+        <label>Branch</label>
+        <select name="branch" required>
+            <option value="">Select Branch</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>IT</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+        </select>
+
+        <label>Marks (0-100)</label>
+        <input type="number" name="marks"
+               min="0" max="100" step="0.01" required>
+
+        <label>Attendance (%)</label>
+        <input type="number" name="attendance"
+               min="0" max="100" step="0.01" required>
+
+        <button type="submit" class="btn">
+            Save Student
+        </button>
+
+        <a href="{{ url_for('home') }}" class="btn back">
+            Back
+        </a>
+
+    </form>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Edit Student</h1>
+</header>
+
+<main class="form-container">
+
+    <form method="POST">
+
+        <label>Student Name</label>
+        <input type="text" name="name"
+               value="{{ student.name }}" required>
+
+        <label>Roll Number</label>
+        <input type="number" name="roll"
+               value="{{ student.roll }}" required>
+
+        <label>Branch</label>
+        <input type="text" name="branch"
+               value="{{ student.branch }}" required>
+
+        <label>Marks</label>
+        <input type="number" name="marks"
+               value="{{ student.marks }}"
+               min="0" max="100" step="0.01" required>
+
+        <label>Attendance (%)</label>
+        <input type="number" name="attendance"
+               value="{{ student.attendance }}"
+               min="0" max="100" step="0.01" required>
+
+        <button type="submit" class="btn">
+            Update Student
+        </button>
+
+        <a href="{{ url_for('home') }}" class="btn back">
+            Back
+        </a>
+
+    </form>
+
+</main>
+
+</body>
+</html>
